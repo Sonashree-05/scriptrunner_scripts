@@ -1,0 +1,13 @@
+const TARGET_STATUS_IDS = ['11272', '12921']; // Not Started, Grooming in progress
+ 
+const context = await getContext();
+const issueKey = context.extension?.issue?.key;
+ 
+if (issueKey) {
+    const response = await makeRequest(`/rest/api/3/issue/${issueKey}?fields=status`);
+    const statusId = response.body?.fields?.status?.id?.toString();
+ 
+    if (statusId && TARGET_STATUS_IDS.includes(statusId)) {
+        getFieldById('customfield_19666').setReadOnly(true);
+    }
+}
